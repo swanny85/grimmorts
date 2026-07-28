@@ -1,0 +1,267 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://grimmorts.local/schemas/content.schema.json",
+  "title": "Grimmorts versioned content document",
+  "type": "object",
+  "required": ["version", "kind", "entries"],
+  "properties": {
+    "version": {"type": "string", "pattern": "^v[0-9]+$"},
+    "kind": {
+      "type": "string",
+      "enum": ["classes", "items", "npcs", "quests", "camps", "loot_tables", "zone"]
+    },
+    "entries": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "position": {
+      "type": "object",
+      "required": ["x", "z"],
+      "properties": {"x": {"type": "integer"}, "z": {"type": "integer"}},
+      "additionalProperties": false
+    },
+    "ability": {
+      "type": "object",
+      "required": ["id", "name", "slot", "targeting", "effect", "power", "range", "resource_cost", "cooldown_ticks"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "name": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "slot": {"enum": ["q", "w", "e", "r"]},
+        "targeting": {"enum": ["target", "ground", "self"]},
+        "effect": {"type": "string", "minLength": 1},
+        "power": {"type": "integer", "minimum": 0},
+        "range": {"type": "number", "minimum": 0},
+        "radius": {"type": "number", "exclusiveMinimum": 0},
+        "resource_cost": {"type": "integer", "minimum": 0},
+        "cooldown_ticks": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "class": {
+      "type": "object",
+      "required": ["id", "name", "role", "color", "resource", "abilities"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "name": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1},
+        "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+        "resource": {"type": "string", "minLength": 1},
+        "abilities": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"$ref": "#/definitions/ability"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "name", "type", "rarity"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "name": {"type": "string", "minLength": 1},
+        "type": {"enum": ["bag", "weapon", "armor", "trinket"]},
+        "rarity": {"enum": ["common", "uncommon", "rare", "ultra_rare"]},
+        "capacity": {"type": "integer", "minimum": 1},
+        "slot": {"type": "string", "minLength": 1},
+        "power": {"type": "integer", "minimum": 0}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "bag"}}},
+          "then": {"required": ["capacity"]},
+          "else": {"required": ["slot", "power"]}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "npc": {
+      "type": "object",
+      "required": ["id", "name", "level", "max_hp", "aggressive", "assist_group", "coin"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "name": {"type": "string", "minLength": 1},
+        "level": {"type": "integer", "minimum": 1},
+        "max_hp": {"type": "integer", "minimum": 1},
+        "aggressive": {"type": "boolean"},
+        "assist_group": {"$ref": "#/definitions/id"},
+        "coin": {"type": "integer", "minimum": 0},
+        "loot_table_id": {"$ref": "#/definitions/id"},
+        "interaction_id": {"$ref": "#/definitions/id"},
+        "aggro_radius": {"type": "integer", "minimum": 0},
+        "assist_radius": {"type": "integer", "minimum": 0},
+        "leash_radius": {"type": "integer", "minimum": 1},
+        "ultra_rare": {"type": "boolean"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"aggressive": {"const": true}}},
+          "then": {"required": ["loot_table_id"]}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "quest": {
+      "type": "object",
+      "required": ["id", "name", "order", "objective", "target", "count", "xp", "coin", "area_hint"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "name": {"type": "string", "minLength": 1},
+        "order": {"type": "integer", "minimum": 1},
+        "objective": {"enum": ["speak", "discover", "kill", "loot"]},
+        "target": {"$ref": "#/definitions/id"},
+        "count": {"type": "integer", "minimum": 1},
+        "xp": {"type": "integer", "minimum": 0},
+        "coin": {"type": "integer", "minimum": 0},
+        "area_hint": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "camp_spawn": {
+      "type": "object",
+      "required": ["entity_id", "npc_id", "x", "z", "patrol"],
+      "properties": {
+        "entity_id": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+        "npc_id": {"$ref": "#/definitions/id"},
+        "x": {"type": "integer"},
+        "z": {"type": "integer"},
+        "patrol": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/definitions/position"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "camp": {
+      "type": "object",
+      "required": ["id", "name", "assist_group", "respawn_ticks", "spawns"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "name": {"type": "string", "minLength": 1},
+        "assist_group": {"$ref": "#/definitions/id"},
+        "respawn_ticks": {"type": "integer", "minimum": 1},
+        "spawns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/definitions/camp_spawn"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "loot_entry": {
+      "type": "object",
+      "required": ["weight"],
+      "properties": {
+        "item_id": {"$ref": "#/definitions/id"},
+        "nothing": {"const": true},
+        "weight": {"type": "integer", "minimum": 1}
+      },
+      "oneOf": [{"required": ["item_id"]}, {"required": ["nothing"]}],
+      "additionalProperties": false
+    },
+    "loot_table": {
+      "type": "object",
+      "required": ["id", "name", "rolls", "entries"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "name": {"type": "string", "minLength": 1},
+        "rolls": {"type": "integer", "minimum": 1},
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/definitions/loot_entry"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "bounds": {
+      "type": "object",
+      "required": ["min_x", "max_x", "min_z", "max_z"],
+      "properties": {
+        "min_x": {"type": "integer"},
+        "max_x": {"type": "integer"},
+        "min_z": {"type": "integer"},
+        "max_z": {"type": "integer"}
+      },
+      "additionalProperties": false
+    },
+    "obstacle": {
+      "type": "object",
+      "required": ["id", "min_x", "max_x", "min_z", "max_z"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "min_x": {"type": "integer"},
+        "max_x": {"type": "integer"},
+        "min_z": {"type": "integer"},
+        "max_z": {"type": "integer"}
+      },
+      "additionalProperties": false
+    },
+    "anchor": {
+      "type": "object",
+      "required": ["id", "name", "x", "z"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "name": {"type": "string", "minLength": 1},
+        "x": {"type": "integer"},
+        "z": {"type": "integer"},
+        "entity_id": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+        "unlockable": {"type": "boolean"},
+        "interaction_id": {"$ref": "#/definitions/id"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["unlockable"],
+            "properties": {"unlockable": {"const": true}}
+          },
+          "then": {"required": ["entity_id", "interaction_id"]}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "discoverable_area": {
+      "type": "object",
+      "required": ["id", "name", "objective", "target", "bounds"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "name": {"type": "string", "minLength": 1},
+        "objective": {"const": "discover"},
+        "target": {"$ref": "#/definitions/id"},
+        "bounds": {"$ref": "#/definitions/bounds"}
+      },
+      "additionalProperties": false
+    },
+    "zone": {
+      "type": "object",
+      "required": ["id", "name", "bounds", "spawn", "bind_shrine", "port_anchors", "visibility_obstacles", "discoverable_areas", "max_players", "tick_rate", "snapshot_rate"],
+      "properties": {
+        "id": {"$ref": "#/definitions/id"},
+        "name": {"type": "string", "minLength": 1},
+        "bounds": {"$ref": "#/definitions/bounds"},
+        "spawn": {"$ref": "#/definitions/position"},
+        "bind_shrine": {"$ref": "#/definitions/position"},
+        "port_anchors": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/anchor"}},
+        "visibility_obstacles": {"type": "array", "items": {"$ref": "#/definitions/obstacle"}},
+        "discoverable_areas": {"type": "array", "items": {"$ref": "#/definitions/discoverable_area"}},
+        "max_players": {"type": "integer", "minimum": 1},
+        "tick_rate": {"type": "integer", "minimum": 1},
+        "snapshot_rate": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"kind": {"const": "classes"}}}, "then": {"properties": {"entries": {"items": {"$ref": "#/definitions/class"}}}}},
+    {"if": {"properties": {"kind": {"const": "items"}}}, "then": {"properties": {"entries": {"items": {"$ref": "#/definitions/item"}}}}},
+    {"if": {"properties": {"kind": {"const": "npcs"}}}, "then": {"properties": {"entries": {"items": {"$ref": "#/definitions/npc"}}}}},
+    {"if": {"properties": {"kind": {"const": "quests"}}}, "then": {"properties": {"entries": {"items": {"$ref": "#/definitions/quest"}}}}},
+    {"if": {"properties": {"kind": {"const": "camps"}}}, "then": {"properties": {"entries": {"items": {"$ref": "#/definitions/camp"}}}}},
+    {"if": {"properties": {"kind": {"const": "loot_tables"}}}, "then": {"properties": {"entries": {"items": {"$ref": "#/definitions/loot_table"}}}}},
+    {"if": {"properties": {"kind": {"const": "zone"}}}, "then": {"properties": {"entries": {"items": {"$ref": "#/definitions/zone"}}}}}
+  ]
+}

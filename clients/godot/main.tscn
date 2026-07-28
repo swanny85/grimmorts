@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://src/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://src/network/native_api.gd" id="2_api"]
+[ext_resource type="Script" path="res://src/network/realm_connection.gd" id="3_connection"]
+[ext_resource type="Script" path="res://src/world/realm_world.gd" id="4_world"]
+[ext_resource type="Script" path="res://src/ui/gateway.gd" id="5_gateway"]
+[ext_resource type="Script" path="res://src/ui/game_hud.gd" id="6_hud"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="NativeApi" type="Node" parent="."]
+script = ExtResource("2_api")
+
+[node name="RealmConnection" type="Node" parent="."]
+script = ExtResource("3_connection")
+
+[node name="RealmWorld" type="Node3D" parent="."]
+visible = false
+script = ExtResource("4_world")
+
+[node name="GameHud" type="CanvasLayer" parent="."]
+visible = false
+layer = 5
+script = ExtResource("6_hud")
+
+[node name="Gateway" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("5_gateway")

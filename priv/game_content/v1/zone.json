@@ -1,0 +1,41 @@
+{
+  "version": "v1",
+  "kind": "zone",
+  "entries": [
+    {
+      "id": "gloamreach",
+      "name": "Gloamreach",
+      "bounds": {"min_x": -13000, "max_x": 20000, "min_z": 18000, "max_z": 52000},
+      "spawn": {"x": 0, "z": 29200},
+      "bind_shrine": {"x": -3900, "z": 27800},
+      "port_anchors": [
+        {"id": "lanternwatch", "name": "Lanternwatch Ring", "x": -3900, "z": 27800},
+        {
+          "id": "ashen_hollow",
+          "name": "Ashen Hollow Ring",
+          "x": 10800,
+          "z": 43600,
+          "entity_id": 1009,
+          "unlockable": true,
+          "interaction_id": "port_anchor"
+        }
+      ],
+      "visibility_obstacles": [
+        {"id": "ruin_west_wall", "min_x": 11200, "max_x": 11500, "min_z": 43100, "max_z": 46100},
+        {"id": "ruin_east_wall", "min_x": 12800, "max_x": 13100, "min_z": 43100, "max_z": 46100}
+      ],
+      "discoverable_areas": [
+        {
+          "id": "moss_bridge",
+          "name": "Moss Bridge",
+          "objective": "discover",
+          "target": "moss_bridge",
+          "bounds": {"min_x": 4000, "max_x": 5600, "min_z": 33700, "max_z": 35600}
+        }
+      ],
+      "max_players": 60,
+      "tick_rate": 20,
+      "snapshot_rate": 10
+    }
+  ]
+}

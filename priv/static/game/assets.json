@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "policy": "Only original procedural geometry and redistributable assets may be added.",
+  "assets": [
+    {
+      "id": "procedural_gloamreach",
+      "source": "Generated at runtime with Babylon.js primitives",
+      "license": "Project-owned",
+      "replacement_id": "zone_gloamreach_environment_v1"
+    }
+  ]
+}

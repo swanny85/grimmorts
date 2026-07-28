@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+godot_bin="${GODOT_BIN:-/Applications/Godot.app/Contents/MacOS/Godot}"
+client_path="${project_root}/clients/godot"
+log_path="${client_path}/.godot/check.log"
+
+if [[ ! -x "${godot_bin}" ]]; then
+  echo "Godot 4.5 executable not found at ${godot_bin}" >&2
+  exit 1
+fi
+
+mkdir -p "${client_path}/.godot"
+
+"${godot_bin}" --headless --path "${client_path}" --log-file "${log_path}" --editor --quit
+"${godot_bin}" --headless --path "${client_path}" --log-file "${log_path}" --script res://tests/test_runner.gd

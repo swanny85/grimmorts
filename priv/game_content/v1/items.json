@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "kind": "items",
+  "entries": [
+    {"id": "starter_satchel", "name": "Wayfarer's Satchel", "type": "bag", "capacity": 8, "rarity": "common"},
+    {"id": "guarded_blade", "name": "Guarded Ironblade", "type": "weapon", "slot": "main_hand", "rarity": "common", "power": 4},
+    {"id": "mossbound_staff", "name": "Mossbound Staff", "type": "weapon", "slot": "main_hand", "rarity": "uncommon", "power": 7},
+    {"id": "rune_woven_cloak", "name": "Rune-woven Cloak", "type": "armor", "slot": "back", "rarity": "rare", "power": 9},
+    {"id": "emberheart", "name": "Emberheart of the Hollow", "type": "trinket", "slot": "trinket_1", "rarity": "ultra_rare", "power": 16}
+  ]
+}

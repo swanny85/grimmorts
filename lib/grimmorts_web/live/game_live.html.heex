@@ -1,0 +1,19 @@
+<Layouts.app flash={@flash} current_scope={@current_scope} full_bleed>
+  <section id="game-live-page" class="game-live-page" aria-label="Grimmorts gameplay">
+    <div
+      id="grimmorts-game"
+      phx-hook="GameClient"
+      phx-update="ignore"
+      data-player-name={@player_name}
+      data-game-token={@game_token}
+      data-class-key={@class_key}
+      data-level={@level}
+      class="game-mount"
+    >
+      <div class="game-fallback">
+        <span>G</span>
+        <p>Preparing Gloamreach…</p>
+      </div>
+    </div>
+  </section>
+</Layouts.app>

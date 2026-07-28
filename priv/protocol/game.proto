@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package grimmorts.protocol;
+
+message ClientCommand {
+  uint32 protocol_version = 1;
+  uint64 client_seq = 2;
+  uint64 server_tick = 3;
+  string type = 4;
+  uint32 actor_id = 5;
+  uint32 target_id = 6;
+  sint32 x = 7;
+  sint32 z = 8;
+  string ability_id = 9;
+  string option = 10;
+}
+
+message EntityState {
+  uint32 id = 1;
+  string kind = 2;
+  string name = 3;
+  string class_id = 4;
+  string npc_id = 5;
+  uint32 level = 6;
+  sint32 x = 7;
+  sint32 z = 8;
+  sint32 hp = 9;
+  sint32 max_hp = 10;
+  sint32 resource = 11;
+  sint32 max_resource = 12;
+  uint32 target_id = 13;
+  bool ultra_rare = 14;
+  bool dead = 15;
+  repeated string statuses = 16;
+  string con_color = 17;
+  string group_id = 18;
+  bool spirit = 19;
+  string ai_order = 20;
+  uint32 corpse_owner_id = 21;
+  string interaction_id = 22;
+}
+
+message StateFrame {
+  uint32 protocol_version = 1;
+  string content_version = 2;
+  string zone_id = 3;
+  string instance_id = 4;
+  uint64 server_tick = 5;
+  uint64 baseline_tick = 6;
+  uint64 acknowledged_client_seq = 7;
+  bool full_snapshot = 8;
+  repeated EntityState entities = 9;
+  repeated uint32 removed_entity_ids = 10;
+  bytes events_json = 11;
+}

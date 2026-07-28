@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "kind": "npcs",
+  "entries": [
+    {"id": "ash_gnawer", "name": "Ash Gnawer", "level": 2, "max_hp": 1550, "aggressive": true, "assist_group": "gnawer_camp", "coin": 8, "loot_table_id": "ash_gnawer"},
+    {"id": "thorn_scout", "name": "Thorn Scout", "level": 3, "max_hp": 2200, "aggressive": true, "assist_group": "gnawer_camp", "coin": 12, "loot_table_id": "thorn_scout"},
+    {"id": "hollow_shaman", "name": "Hollow Shaman", "level": 4, "max_hp": 2800, "aggressive": true, "assist_group": "gnawer_camp", "coin": 18, "loot_table_id": "hollow_shaman"},
+    {"id": "embermaw", "name": "Embermaw, the Unforgotten", "level": 7, "max_hp": 10000, "aggressive": true, "assist_group": "embermaw_ruins", "coin": 140, "loot_table_id": "embermaw", "ultra_rare": true},
+    {"id": "road_warden", "name": "Road Warden Elowen", "level": 5, "max_hp": 5000, "aggressive": false, "assist_group": "lanternwatch_guard", "coin": 0, "interaction_id": "road_warden"},
+    {"id": "briarwatch_provisioner", "name": "Provisioner Ina", "level": 3, "max_hp": 1200, "aggressive": false, "assist_group": "lanternwatch_townsfolk", "coin": 0, "interaction_id": "vendor"},
+    {"id": "briarwatch_recruiter", "name": "Captain Orra", "level": 5, "max_hp": 3200, "aggressive": false, "assist_group": "lanternwatch_guard", "coin": 0, "interaction_id": "hireling_recruiter"}
+  ]
+}

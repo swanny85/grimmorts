@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "assets": [],
+  "notes": [
+    "This fresh project currently uses code-built diagnostic geometry only.",
+    "Every imported model, animation, texture, sound, and UI asset must record its source, license, and replacement ID here before use."
+  ]
+}

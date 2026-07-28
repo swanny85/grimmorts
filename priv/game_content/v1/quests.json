@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "kind": "quests",
+  "entries": [
+    {"id": "first_steps", "name": "First Steps into Gloamreach", "order": 1, "objective": "speak", "target": "road_warden", "count": 1, "xp": 25, "coin": 10, "area_hint": "South gate of Lanternwatch"},
+    {"id": "the_safe_road", "name": "The Safe Road", "order": 2, "objective": "discover", "target": "moss_bridge", "count": 1, "xp": 35, "coin": 14, "area_hint": "Follow the lantern road south"},
+    {"id": "beyond_the_lanterns", "name": "Spoils Beyond the Lanterns", "order": 3, "objective": "loot", "target": "personal_loot", "count": 1, "xp": 50, "coin": 18, "area_hint": "Claim a personal loot offer from enemies beyond the guarded road"},
+    {"id": "a_careful_pull", "name": "A Careful Pull", "order": 4, "objective": "kill", "target": "thorn_scout", "count": 4, "xp": 75, "coin": 26, "area_hint": "The camp below the ruined watchtower"},
+    {"id": "the_unforgotten", "name": "The Unforgotten", "order": 5, "objective": "kill", "target": "embermaw", "count": 1, "xp": 180, "coin": 90, "area_hint": "Deep within the Ashen Hollow"}
+  ]
+}

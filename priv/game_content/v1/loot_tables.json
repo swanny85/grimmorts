@@ -1,0 +1,46 @@
+{
+  "version": "v1",
+  "kind": "loot_tables",
+  "entries": [
+    {
+      "id": "ash_gnawer",
+      "name": "Ash Gnawer Spoils",
+      "rolls": 1,
+      "entries": [
+        {"item_id": "guarded_blade", "weight": 5},
+        {"item_id": "starter_satchel", "weight": 1},
+        {"nothing": true, "weight": 94}
+      ]
+    },
+    {
+      "id": "thorn_scout",
+      "name": "Thorn Scout Spoils",
+      "rolls": 1,
+      "entries": [
+        {"item_id": "guarded_blade", "weight": 10},
+        {"item_id": "mossbound_staff", "weight": 4},
+        {"nothing": true, "weight": 86}
+      ]
+    },
+    {
+      "id": "hollow_shaman",
+      "name": "Hollow Shaman Spoils",
+      "rolls": 1,
+      "entries": [
+        {"item_id": "mossbound_staff", "weight": 12},
+        {"item_id": "rune_woven_cloak", "weight": 3},
+        {"nothing": true, "weight": 85}
+      ]
+    },
+    {
+      "id": "embermaw",
+      "name": "Embermaw's Hoard",
+      "rolls": 2,
+      "entries": [
+        {"item_id": "emberheart", "weight": 8},
+        {"item_id": "rune_woven_cloak", "weight": 32},
+        {"item_id": "mossbound_staff", "weight": 60}
+      ]
+    }
+  ]
+}

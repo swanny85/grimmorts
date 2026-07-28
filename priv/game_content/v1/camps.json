@@ -1,0 +1,56 @@
+{
+  "version": "v1",
+  "kind": "camps",
+  "entries": [
+    {
+      "id": "mossfang_camp",
+      "name": "Mossfang Encampment",
+      "assist_group": "gnawer_camp",
+      "respawn_ticks": 600,
+      "spawns": [
+        {"entity_id": 1001, "npc_id": "ash_gnawer", "x": 7400, "z": 41400, "patrol": [{"x": 7400, "z": 41400}, {"x": 8000, "z": 41000}]},
+        {"entity_id": 1002, "npc_id": "ash_gnawer", "x": 8200, "z": 41600, "patrol": [{"x": 8200, "z": 41600}, {"x": 7800, "z": 42000}]},
+        {"entity_id": 1003, "npc_id": "thorn_scout", "x": 8600, "z": 42200, "patrol": [{"x": 8600, "z": 42200}, {"x": 8100, "z": 42700}, {"x": 8900, "z": 42900}]},
+        {"entity_id": 1004, "npc_id": "thorn_scout", "x": 8200, "z": 42600, "patrol": [{"x": 8200, "z": 42600}, {"x": 7700, "z": 42900}]},
+        {"entity_id": 1005, "npc_id": "hollow_shaman", "x": 9300, "z": 41300, "patrol": [{"x": 9300, "z": 41300}, {"x": 9700, "z": 41800}]}
+      ]
+    },
+    {
+      "id": "crossroads_roamer",
+      "name": "Crossroads Roamer",
+      "assist_group": "road_roamer",
+      "respawn_ticks": 600,
+      "spawns": [
+        {"entity_id": 1006, "npc_id": "ash_gnawer", "x": 4800, "z": 38100, "patrol": [{"x": 4800, "z": 38100}, {"x": 5300, "z": 38700}]}
+      ]
+    },
+    {
+      "id": "unforgotten_ruins",
+      "name": "The Unforgotten Ruins",
+      "assist_group": "embermaw_ruins",
+      "respawn_ticks": 1800,
+      "spawns": [
+        {"entity_id": 1007, "npc_id": "embermaw", "x": 12100, "z": 44800, "patrol": [{"x": 12100, "z": 44800}, {"x": 11500, "z": 44300}]}
+      ]
+    },
+    {
+      "id": "lanternwatch_road_warden",
+      "name": "Lanternwatch Road Warden",
+      "assist_group": "lanternwatch_guard",
+      "respawn_ticks": 600,
+      "spawns": [
+        {"entity_id": 1008, "npc_id": "road_warden", "x": -100, "z": 29400, "patrol": [{"x": -100, "z": 29400}]}
+      ]
+    },
+    {
+      "id": "briarwatch_services",
+      "name": "Briarwatch Services",
+      "assist_group": "lanternwatch_townsfolk",
+      "respawn_ticks": 600,
+      "spawns": [
+        {"entity_id": 1010, "npc_id": "briarwatch_provisioner", "x": 500, "z": 29500, "patrol": [{"x": 500, "z": 29500}]},
+        {"entity_id": 1011, "npc_id": "briarwatch_recruiter", "x": -700, "z": 28700, "patrol": [{"x": -700, "z": 28700}]}
+      ]
+    }
+  ]
+}

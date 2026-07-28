@@ -1,0 +1,81 @@
+name: grimmorts
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    init: true
+    working_dir: /workspace/grimmorts
+    command: sleep infinity
+    environment:
+      PORT: "${PORT:-4000}"
+      PHX_HOST: "${PHX_HOST:-web.grimmorts.orb.local}"
+      PHX_URL_SCHEME: "${PHX_URL_SCHEME:-https}"
+      PHX_URL_PORT: "${PHX_URL_PORT:-443}"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: "${POSTGRES_USER:-postgres}"
+      DB_PASSWORD: "${POSTGRES_PASSWORD:-postgres}"
+      DB_NAME: "${POSTGRES_DB:-grimmorts_dev}"
+      MAILER_HOST: mailpit
+      MAILER_PORT: "1025"
+    volumes:
+      - .:/workspace/grimmorts:cached
+      - mix_deps:/workspace/grimmorts/deps
+      - mix_build:/workspace/grimmorts/_build
+      - assets_node_modules:/workspace/grimmorts/assets/node_modules
+    expose:
+      - "4000"
+    ports:
+      - "127.0.0.1:${GRIMMORTS_NATIVE_PORT:-4400}:4000"
+    labels:
+      dev.orbstack.http-port: "4000"
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:4000/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 90s
+
+  db:
+    image: postgres:18-bookworm
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER:-postgres}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-postgres}"
+      POSTGRES_DB: "${POSTGRES_DB:-grimmorts_dev}"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.21.8
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+    volumes:
+      - mailpit_data:/data
+    ports:
+      - "127.0.0.1:${MAILPIT_HTTP_PORT:-8025}:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  assets_node_modules:
+  mailpit_data:
+  mix_build:
+  mix_deps:
+  postgres_data:

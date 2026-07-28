@@ -1,0 +1,164 @@
+<Layouts.app flash={@flash} current_scope={@current_scope} full_bleed>
+  <div id="landing-page" class="landing-page">
+    <section class="landing-hero">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <div class="distant-moon" />
+        <div class="mountain mountain-one" />
+        <div class="mountain mountain-two" />
+        <div class="forest-silhouette forest-back" />
+        <div class="forest-silhouette forest-front" />
+        <div class="lantern-road" />
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-kicker"><span /> A persistent PvE realm <span /></p>
+        <h1>Your name will be<br /><em>remembered here.</em></h1>
+        <p class="hero-lede">
+          Gather a company. Hold the road. Learn which monsters to pull—and which
+          ones to leave sleeping. Grimmorts is a deliberate MMO where every mile
+          traveled and every camp conquered matters.
+        </p>
+        <div class="hero-actions">
+          <a
+            id="enter-realm-button"
+            href={if(@current_scope, do: "/game", else: ~p"/users/register")}
+            class="hero-primary"
+          >
+            <span>Enter the realm</span>
+            <i aria-hidden="true">→</i>
+          </a>
+          <a href="#field-notes" class="hero-secondary">Read the field notes</a>
+        </div>
+        <div class="hero-meta">
+          <span><i /> Persistent world</span>
+          <span><i /> Parties of 1–6</span>
+          <span><i /> PvE first</span>
+        </div>
+      </div>
+
+      <div class="hero-preview" aria-label="Gameplay preview">
+        <div class="preview-chrome">
+          <span>Gloamreach</span>
+          <span class="preview-status"><i /> Realm online</span>
+        </div>
+        <div class="preview-world">
+          <div class="preview-road" />
+          <div class="preview-camp camp-a"><i /></div>
+          <div class="preview-camp camp-b"><i /></div>
+          <div class="preview-party">
+            <span class="hero-unit unit-main">V</span>
+            <span class="hero-unit">C</span>
+            <span class="hero-unit">R</span>
+            <span class="hero-unit">E</span>
+          </div>
+          <div class="preview-enemies">
+            <span class="enemy-red" />
+            <span class="enemy-yellow" />
+            <span class="enemy-orange" />
+          </div>
+          <div class="preview-minimap">
+            <span class="dot-player" />
+            <span class="dot-party" />
+            <span class="dot-enemy" />
+          </div>
+        </div>
+        <div class="preview-actionbar">
+          <span><kbd>Q</kbd>✦</span>
+          <span><kbd>W</kbd>◆</span>
+          <span><kbd>E</kbd>⚑</span>
+          <span><kbd>R</kbd>⬟</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#field-notes" aria-label="Explore Grimmorts">
+        <span>Explore the vale</span>
+        <i>↓</i>
+      </a>
+    </section>
+
+    <section id="field-notes" class="field-notes">
+      <div class="section-heading">
+        <p class="eyebrow">A harsher kind of adventure</p>
+        <h2>The road is safe.<br />The wild remembers.</h2>
+        <p>
+          This is a world of preparation and hard-won mastery. Travel takes time,
+          class roles have teeth, and a disciplined camp can become a home for the night.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card feature-wide">
+          <span class="feature-number">01</span>
+          <div class="feature-art camp-art">
+            <span class="camp-fire" />
+            <span class="camp-tent tent-one" />
+            <span class="camp-tent tent-two" />
+            <i class="pull-line" />
+            <b class="mob mob-one" />
+            <b class="mob mob-two" />
+            <b class="mob mob-three" />
+          </div>
+          <div>
+            <p class="eyebrow">Campcraft</p>
+            <h3>Every pull is a puzzle.</h3>
+            <p>
+              Read patrols, soften the edges with lull, and hold dangerous additions
+              in a waking dream. The best groups turn chaos into a rhythm.
+            </p>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">02</span>
+          <div class="feature-icon">⌖</div>
+          <p class="eyebrow">The long road</p>
+          <h3>Distance has meaning.</h3>
+          <p>
+            Roads, shortcuts, bind shrines, and hard-earned portals make geography
+            part of the story—not a loading screen between errands.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-number">03</span>
+          <div class="feature-icon">Ⅵ</div>
+          <p class="eyebrow">True roles</p>
+          <h3>Bring the right company.</h3>
+          <p>
+            Tanks, healers, damage, ports, and crowd control each change what a
+            party can dare. Hirelings keep the journey moving when friends are away.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="class-roster">
+      <div class="section-heading compact">
+        <p class="eyebrow">Seven paths through the dark</p>
+        <h2>A role worth mastering.</h2>
+      </div>
+      <div class="class-track">
+        <article><span>V</span><strong>Vanguard</strong><small>Tank</small></article>
+        <article><span>✚</span><strong>Cleric</strong><small>Healer</small></article>
+        <article><span>☾</span><strong>Rogue</strong><small>Melee DPS</small></article>
+        <article><span>➶</span><strong>Ranger</strong><small>Ranged DPS</small></article>
+        <article><span>ϟ</span><strong>Wizard</strong><small>Arcane · Port</small></article>
+        <article><span>❖</span><strong>Druid</strong><small>Support · Port</small></article>
+        <article><span>◇</span><strong>Enchanter</strong><small>Control</small></article>
+      </div>
+    </section>
+
+    <section class="landing-cta">
+      <p class="eyebrow">The lanterns are lit</p>
+      <h2>Begin at Briarwatch.</h2>
+      <p>Eight character slots. One persistent realm. No shortcuts to becoming known.</p>
+      <a
+        href={if(@current_scope, do: "/game", else: ~p"/users/register")}
+        class="hero-primary"
+      >
+        <span>{if(@current_scope, do: "Return to the realm", else: "Create your account")}</span>
+        <i aria-hidden="true">→</i>
+      </a>
+    </section>
+  </div>
+</Layouts.app>

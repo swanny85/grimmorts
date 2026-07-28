@@ -1,0 +1,97 @@
+{
+  "version": "v1",
+  "kind": "classes",
+  "entries": [
+    {
+      "id": "vanguard",
+      "name": "Vanguard",
+      "role": "tank",
+      "color": "#5da9e9",
+      "resource": "resolve",
+      "abilities": [
+        {"id": "shield_bash", "name": "Shield Bash", "description": "A shield strike that wounds and briefly stuns your target.", "slot": "q", "targeting": "target", "effect": "damage_stun", "power": 12, "range": 3, "resource_cost": 12, "cooldown_ticks": 100},
+        {"id": "challenge", "name": "Challenge", "description": "Force an enemy to focus its attacks on you.", "slot": "w", "targeting": "target", "effect": "taunt", "power": 100, "range": 10, "resource_cost": 20, "cooldown_ticks": 160},
+        {"id": "guard", "name": "Guard", "description": "Protect allies standing inside a warded ground area.", "slot": "e", "targeting": "ground", "effect": "guard", "power": 35, "range": 8, "radius": 3, "resource_cost": 28, "cooldown_ticks": 240},
+        {"id": "fortify", "name": "Fortify", "description": "Brace yourself to greatly reduce incoming damage.", "slot": "r", "targeting": "self", "effect": "fortify", "power": 50, "range": 0, "resource_cost": 40, "cooldown_ticks": 600}
+      ]
+    },
+    {
+      "id": "cleric",
+      "name": "Cleric",
+      "role": "healer",
+      "color": "#f3d27a",
+      "resource": "mana",
+      "abilities": [
+        {"id": "mend", "name": "Mend", "description": "Restore a burst of health to the chosen ally.", "slot": "q", "targeting": "target", "effect": "heal", "power": 24, "range": 14, "resource_cost": 18, "cooldown_ticks": 40},
+        {"id": "renew", "name": "Renew", "description": "Wrap an ally in restorative light that heals over time.", "slot": "w", "targeting": "target", "effect": "heal_over_time", "power": 8, "range": 14, "resource_cost": 30, "cooldown_ticks": 120},
+        {"id": "cleanse", "name": "Cleanse", "description": "Remove a harmful status effect from the chosen ally.", "slot": "e", "targeting": "target", "effect": "cleanse", "power": 1, "range": 12, "resource_cost": 28, "cooldown_ticks": 180},
+        {"id": "return_soul", "name": "Return Soul", "description": "Call a fallen ally back to life near their corpse.", "slot": "r", "targeting": "target", "effect": "resurrect", "power": 80, "range": 5, "resource_cost": 65, "cooldown_ticks": 1200}
+      ]
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "role": "melee_dps",
+      "color": "#d8824f",
+      "resource": "energy",
+      "abilities": [
+        {"id": "quick_cut", "name": "Quick Cut", "description": "Deliver a fast, efficient melee strike.", "slot": "q", "targeting": "target", "effect": "damage", "power": 18, "range": 3, "resource_cost": 10, "cooldown_ticks": 30},
+        {"id": "backstab", "name": "Backstab", "description": "Exploit an opening for a punishing precision strike.", "slot": "w", "targeting": "target", "effect": "damage", "power": 34, "range": 3, "resource_cost": 20, "cooldown_ticks": 100},
+        {"id": "low_kick", "name": "Low Kick", "description": "Disrupt the target and interrupt its current cast.", "slot": "e", "targeting": "target", "effect": "interrupt", "power": 8, "range": 3, "resource_cost": 18, "cooldown_ticks": 160},
+        {"id": "vanish", "name": "Vanish", "description": "Slip out of danger and briefly evade hostile attacks.", "slot": "r", "targeting": "self", "effect": "evade", "power": 1, "range": 0, "resource_cost": 35, "cooldown_ticks": 600}
+      ]
+    },
+    {
+      "id": "ranger",
+      "name": "Ranger",
+      "role": "ranged_dps",
+      "color": "#71bd73",
+      "resource": "focus",
+      "abilities": [
+        {"id": "aimed_shot", "name": "Aimed Shot", "description": "Loose a carefully aimed arrow at a distant target.", "slot": "q", "targeting": "target", "effect": "damage", "power": 20, "range": 18, "resource_cost": 12, "cooldown_ticks": 50},
+        {"id": "pinning_arrow", "name": "Pinning Arrow", "description": "Wound the target and pin it in place with a heavy arrow.", "slot": "w", "targeting": "target", "effect": "damage_root", "power": 13, "range": 16, "resource_cost": 25, "cooldown_ticks": 160},
+        {"id": "volley", "name": "Volley", "description": "Rain arrows across a ground area to strike every enemy inside.", "slot": "e", "targeting": "ground", "effect": "area_damage", "power": 12, "range": 15, "radius": 5, "resource_cost": 22, "cooldown_ticks": 180},
+        {"id": "trail_sense", "name": "Trail Sense", "description": "Heighten your awareness to reveal nearby creatures.", "slot": "r", "targeting": "self", "effect": "reveal", "power": 1, "range": 26, "resource_cost": 38, "cooldown_ticks": 400}
+      ]
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard",
+      "role": "ranged_dps",
+      "color": "#ad87e8",
+      "resource": "mana",
+      "abilities": [
+        {"id": "ember_bolt", "name": "Ember Bolt", "description": "Hurl a concentrated ember that scorches a distant target.", "slot": "q", "targeting": "target", "effect": "damage", "power": 24, "range": 17, "resource_cost": 18, "cooldown_ticks": 60},
+        {"id": "starfall", "name": "Starfall", "description": "Call down burning stars across the chosen ground area.", "slot": "w", "targeting": "ground", "effect": "area_damage", "power": 18, "range": 15, "radius": 5, "resource_cost": 32, "cooldown_ticks": 200},
+        {"id": "frost_bind", "name": "Frost Bind", "description": "Damage a target and lock its feet in grasping ice.", "slot": "e", "targeting": "target", "effect": "damage_root", "power": 9, "range": 14, "resource_cost": 20, "cooldown_ticks": 180},
+        {"id": "ley_step", "name": "Ley Step", "description": "Channel the ley lines to carry nearby group members to an unlocked anchor.", "slot": "r", "targeting": "self", "effect": "group_port", "power": 1, "range": 8, "resource_cost": 70, "cooldown_ticks": 1200}
+      ]
+    },
+    {
+      "id": "druid",
+      "name": "Druid",
+      "role": "support",
+      "color": "#83d5a4",
+      "resource": "mana",
+      "abilities": [
+        {"id": "wild_mend", "name": "Wild Mend", "description": "Call on living growth to restore an ally over time.", "slot": "q", "targeting": "target", "effect": "heal_over_time", "power": 11, "range": 14, "resource_cost": 15, "cooldown_ticks": 80},
+        {"id": "thorn_skin", "name": "Thorn Skin", "description": "Wrap an ally in protective bark and punishing thorns.", "slot": "w", "targeting": "target", "effect": "guard", "power": 25, "range": 12, "resource_cost": 24, "cooldown_ticks": 180},
+        {"id": "grasping_roots", "name": "Grasping Roots", "description": "Damage a target as roots seize and hold it in place.", "slot": "e", "targeting": "target", "effect": "damage_root", "power": 7, "range": 14, "resource_cost": 30, "cooldown_ticks": 160},
+        {"id": "greenway", "name": "Greenway", "description": "Open a living path that carries nearby group members to an unlocked anchor.", "slot": "r", "targeting": "self", "effect": "group_port", "power": 1, "range": 8, "resource_cost": 70, "cooldown_ticks": 1200}
+      ]
+    },
+    {
+      "id": "enchanter",
+      "name": "Enchanter",
+      "role": "crowd_control",
+      "color": "#e184c5",
+      "resource": "mana",
+      "abilities": [
+        {"id": "hush", "name": "Hush", "description": "Quiet a creature's social instincts so nearby allies are less likely to assist it.", "slot": "q", "targeting": "target", "effect": "lull", "power": 50, "range": 16, "resource_cost": 18, "cooldown_ticks": 100},
+        {"id": "mesmeric_veil", "name": "Mesmeric Veil", "description": "Mesmerize an enemy until the veil expires or damage breaks it.", "slot": "w", "targeting": "target", "effect": "mez", "power": 200, "range": 14, "resource_cost": 26, "cooldown_ticks": 160},
+        {"id": "mind_jolt", "name": "Mind Jolt", "description": "Strike the target's thoughts, dealing damage and briefly stunning it.", "slot": "e", "targeting": "target", "effect": "damage_stun", "power": 10, "range": 13, "resource_cost": 22, "cooldown_ticks": 140},
+        {"id": "clarity", "name": "Clarity", "description": "Sharpen an ally's focus and restore their class resource.", "slot": "r", "targeting": "target", "effect": "restore_resource", "power": 35, "range": 12, "resource_cost": 55, "cooldown_ticks": 400}
+      ]
+    }
+  ]
+}

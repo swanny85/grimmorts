@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+godot_bin="${GODOT_BIN:-/Applications/Godot.app/Contents/MacOS/Godot}"
+client_path="${project_root}/clients/godot"
+log_path="${client_path}/.godot/online-smoke.log"
+
+: "${GRIMMORTS_SMOKE_EMAIL:?Set GRIMMORTS_SMOKE_EMAIL to a development account}"
+: "${GRIMMORTS_SMOKE_PASSWORD:?Set GRIMMORTS_SMOKE_PASSWORD for that account}"
+
+mkdir -p "${client_path}/.godot"
+
+"${godot_bin}" \
+  --headless \
+  --path "${client_path}" \
+  --log-file "${log_path}" \
+  --script res://tests/online_smoke.gd

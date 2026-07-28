@@ -1,0 +1,33 @@
+{
+  "name": "grimmorts-web",
+  "private": true,
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "NODE_PATH=../deps:../_build/dev esbuild js/app.js --bundle --target=es2022 --outdir=../priv/static/assets/js --external:/fonts/* --external:/images/*",
+    "check": "tsc --noEmit && tsc --project e2e/tsconfig.json",
+    "test": "node --no-warnings --experimental-strip-types --test js/game/*.test.mjs",
+    "e2e": "playwright test --config=playwright.config.ts",
+    "e2e:headed": "playwright test --config=playwright.config.ts --headed",
+    "e2e:install": "playwright install chromium",
+    "e2e:report": "playwright show-report ../.playwright/report"
+  },
+  "dependencies": {
+    "@babylonjs/core": "9.18.0",
+    "phoenix": "file:../deps/phoenix",
+    "phoenix_html": "file:../deps/phoenix_html",
+    "phoenix_live_view": "file:../deps/phoenix_live_view",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.60.0",
+    "@types/node": "24.13.3",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.25.4",
+    "typescript": "5.9.3"
+  }
+}

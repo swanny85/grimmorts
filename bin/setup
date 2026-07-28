@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+mix deps.get
+mix ecto.setup
+mix grimmorts.content.validate
+mix assets.setup
+
+if [[ -f assets/package-lock.json ]]; then
+  npm --prefix assets ci
+elif [[ -f assets/package.json ]]; then
+  npm --prefix assets install
+fi
+
+mix assets.build
